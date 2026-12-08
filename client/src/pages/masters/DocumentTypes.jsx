@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../../lib/api.js';
-import { Card, PageHeader, Select, Spinner, Tabs, useCan, useLoad, useToast } from '../../lib/ui.jsx';
+import { Card, PageHeader, Select, Spinner, StickyActions, Tabs, useCan, useLoad, useToast } from '../../lib/ui.jsx';
 import MasterCrud, { activeColumn } from './MasterCrud.jsx';
 
 const CATEGORIES = ['IDENTITY', 'EDUCATION', 'REGISTRATION', 'EXPERIENCE', 'TRAINING', 'MEDICAL', 'VERIFICATION', 'OTHER']
@@ -86,6 +86,11 @@ function Checklists({ title, icon }) {
               </tbody>
             </table>
           </div>
+        )}
+        {mayEdit && rows && (
+          <StickyActions hint={`${rows.filter((r) => r.isRequired).length} document(s) required`}>
+            <button className="btn btn-sm btn-emr px-4" disabled={busy} onClick={save}><i className="bi bi-check2 me-1"></i>Save checklist</button>
+          </StickyActions>
         )}
       </Card>
     </>

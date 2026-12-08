@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { api } from '../../lib/api.js';
-import { Card, Field, Input, Modal, PageHeader, Spinner, useCan, useLoad, useToast } from '../../lib/ui.jsx';
+import { Card, Field, Input, Modal, PageHeader, Spinner, StickyActions, useCan, useLoad, useToast } from '../../lib/ui.jsx';
 
 export default function Roles({ title, icon }) {
   const can = useCan();
@@ -103,7 +103,7 @@ function PermissionTree({ roleId, role, mayEdit, onSaved }) {
   };
 
   return (
-    <Card title={`Permissions: ${role?.name || ''}`} accent actions={mayEdit && <button className="btn btn-sm btn-emr" disabled={busy} onClick={save}><i className="bi bi-check2 me-1"></i>Save permissions</button>}>
+    <Card title={`Permissions: ${role?.name || ''}`} accent>
       <div className="small text-muted mb-2">Allow a whole area at the top level, then deny single pages or actions below it. Blank follows the level above; nothing allowed anywhere means no access.</div>
       <div className="table-responsive">
         <table className="table hr-table hr-perm-tree">
@@ -131,6 +131,11 @@ function PermissionTree({ roleId, role, mayEdit, onSaved }) {
           </tbody>
         </table>
       </div>
+      {mayEdit && (
+        <StickyActions hint={`Signed-in holders of ${role?.name || 'this role'} get the change at their next request.`}>
+          <button className="btn btn-sm btn-emr px-4" disabled={busy} onClick={save}><i className="bi bi-check2 me-1"></i>Save permissions</button>
+        </StickyActions>
+      )}
     </Card>
   );
 }

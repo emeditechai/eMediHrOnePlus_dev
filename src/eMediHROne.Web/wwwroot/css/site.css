@@ -28,7 +28,8 @@ body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; f
 /* sign-in page without the image slideshow */
 .auth-body { background: radial-gradient(circle at 20% 20%, #7e52b8 0%, #4a2d75 45%, #2b1a40 100%); min-height: 100vh; }
 .auth-medical-cross { display: inline-flex; align-items: center; justify-content: center; font-size: 2.4rem; color: #fff; }
-.auth-left-title .brand-emedi { color: #cfe0ff; }
+/* on white (the sign-in brand plate, the phone brand) the blue is the ecare360plus brand blue */
+.auth-left-title .brand-emedi, .ar-brand .brand-emedi { color: #1a6efd; }
 
 /* buttons in the house colour */
 .btn-emr, .btn-primary {
@@ -177,3 +178,129 @@ body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; f
   .hr-emp-hero .actions { margin-left: 0; }
   .hr-filters .form-control, .hr-filters .form-select { min-width: 100%; }
 }
+
+/* ── Sign-in background: photos blended into the brand purple, HR panels floating around the card ─────────────── */
+/* each photo is toned into its own brand colour: 1 violet (People), 2 blue (Time), 3 rose (Payroll) */
+.auth-slide { background-blend-mode: luminosity; background-color: #4a2d75; }
+.auth-slide::after { content: ''; position: absolute; inset: 0; }
+.auth-slide.tone-1 { background-color: #4a2d75; }
+.auth-slide.tone-1::after {
+  background: radial-gradient(ellipse at 50% 50%, rgba(43, 26, 64, 0.12) 0%, rgba(43, 26, 64, 0.55) 72%),
+              linear-gradient(125deg, rgba(43, 26, 64, 0.84) 0%, rgba(100, 64, 152, 0.55) 48%, rgba(168, 64, 122, 0.6) 100%);
+}
+.auth-slide.tone-2 { background-color: #1e3a8a; }
+.auth-slide.tone-2::after {
+  background: radial-gradient(ellipse at 50% 50%, rgba(10, 22, 58, 0.12) 0%, rgba(10, 22, 58, 0.58) 72%),
+              linear-gradient(125deg, rgba(10, 22, 58, 0.86) 0%, rgba(26, 110, 253, 0.45) 48%, rgba(14, 165, 233, 0.5) 100%);
+}
+.auth-slide.tone-3 { background-color: #831843; }
+.auth-slide.tone-3::after {
+  background: radial-gradient(ellipse at 50% 50%, rgba(62, 10, 38, 0.12) 0%, rgba(62, 10, 38, 0.58) 72%),
+              linear-gradient(125deg, rgba(62, 10, 38, 0.86) 0%, rgba(202, 46, 109, 0.5) 50%, rgba(245, 158, 11, 0.42) 100%);
+}
+.auth-body { transition: background-color 1.6s ease; }
+
+.hr-deco { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; }
+.hd-card, .hd-toast {
+  position: absolute; color: #fff;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 18px 40px rgba(12, 4, 28, 0.35);
+}
+.hd-card { width: 250px; border-radius: 16px; padding: 0.8rem 0.95rem; font-size: 0.74rem; animation: hd-float 9s ease-in-out infinite; }
+.hd-head { display: flex; align-items: center; gap: 0.45rem; font-weight: 700; font-size: 0.78rem; margin-bottom: 0.55rem; letter-spacing: 0.01em; }
+.hd-head > i { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.2); font-size: 0.85rem; }
+.hd-head .hd-pill { margin-left: auto; }
+.hd-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.22rem 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.18); }
+.hd-row:last-child { border-bottom: 0; }
+.hd-row.muted { opacity: 0.8; }
+.hd-net { display: flex; justify-content: space-between; margin-top: 0.5rem; padding: 0.45rem 0.6rem; border-radius: 10px; background: rgba(52, 211, 153, 0.22); font-weight: 800; font-size: 0.86rem; }
+.hd-pill { font-size: 0.62rem; font-weight: 800; padding: 0.12rem 0.5rem; border-radius: 999px; letter-spacing: 0.02em; }
+.hd-pill.ok { background: rgba(52, 211, 153, 0.3); color: #d1fae5; }
+.hd-pill.due { background: rgba(251, 191, 36, 0.3); color: #fef3c7; }
+
+.hd-att { display: flex; align-items: center; gap: 0.9rem; }
+.hd-donut { --p: 90; width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+  background: conic-gradient(#34d399 calc(var(--p) * 1%), rgba(255, 255, 255, 0.18) 0); }
+.hd-donut span { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(43, 26, 64, 0.85); font-weight: 800; font-size: 0.85rem; }
+.hd-att ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+.hd-att li { display: flex; align-items: center; gap: 0.4rem; padding: 0.12rem 0; }
+.hd-att li i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.hd-att li b { margin-left: auto; }
+.hd-punch { margin-top: 0.55rem; padding: 0.35rem 0.55rem; border-radius: 9px; background: rgba(255, 255, 255, 0.14); font-size: 0.68rem; }
+.hd-punch i { color: #34d399; margin-right: 0.3rem; }
+
+.hd-grid { display: grid; grid-template-columns: 48px repeat(6, 1fr); gap: 4px; align-items: center; text-align: center; font-size: 0.64rem; }
+.hd-grid > span { opacity: 0.75; font-weight: 700; }
+.hd-grid .nm { text-align: left; opacity: 0.9; font-weight: 600; }
+.hd-grid b { border-radius: 6px; padding: 0.18rem 0; font-weight: 800; }
+.hd-grid .m { background: rgba(96, 165, 250, 0.45); }
+.hd-grid .e { background: rgba(251, 191, 36, 0.45); }
+.hd-grid .n { background: rgba(167, 139, 250, 0.6); }
+.hd-grid .o { background: rgba(255, 255, 255, 0.1); }
+
+.hd-stars { font-size: 1.05rem; color: #fbbf24; letter-spacing: 2px; margin-bottom: 0.4rem; }
+.hd-stars span { color: rgba(255, 255, 255, 0.35); }
+.hd-stars b { color: #fff; font-size: 0.85rem; margin-left: 0.4rem; letter-spacing: 0; }
+.hd-bar { margin-top: 0.35rem; }
+.hd-bar span { display: block; font-size: 0.66rem; opacity: 0.85; margin-bottom: 0.15rem; }
+.hd-bar i { display: block; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); position: relative; overflow: hidden; }
+.hd-bar i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, #f472b6, #a78bfa); }
+
+.hd-toast { border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; gap: 0.45rem; animation: hd-float 11s ease-in-out infinite; }
+.hd-toast i { color: #34d399; }
+
+/* panel sets: the one for the photo on screen is shown */
+.hd-set { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+.hd-set.on { opacity: 1; }
+.hd-card.pos-tl { top: 7%;  left: 2.8%; width: 270px; transform: rotate(-4deg); }
+.hd-card.pos-tr { top: 7%;  right: 2.8%; width: 270px; transform: rotate(3deg); animation-delay: -4s; }
+.hd-card.pos-bl { bottom: 7%; left: 3%; transform: rotate(3deg); animation-delay: -3s; }
+.hd-card.pos-br { bottom: 6%; right: 3.2%; transform: rotate(-3deg); animation-delay: -6s; }
+.hd-toast.pos-tc { top: 3%; left: 50%; translate: -50% 0; animation: none; }
+.hd-toast.pos-bc { bottom: 3%; left: 50%; translate: -50% 0; animation: none; }
+
+/* the module tile on the sign-in card that matches the photo */
+.auth-login .al-mod { transition: transform 0.6s ease, box-shadow 0.6s ease, background-color 0.6s ease; }
+.auth-login .al-mod.is-on { transform: translateY(-3px); background: rgba(255, 255, 255, 0.24); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6), 0 10px 24px rgba(12, 4, 28, 0.35); }
+
+@keyframes hd-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .hd-card, .hd-toast { animation: none; } }
+/* laptops: smaller panels; phones and tablets: the photo alone */
+@media (max-width: 1499.98px) { .hr-deco .hd-card { scale: 0.86; transform-origin: center; } }
+@media (max-width: 1199.98px) { .hd-card.pos-tr, .hd-card.pos-br { display: none; } }
+@media (max-width: 991.98px) { .hr-deco { display: none; } }
+
+/* master lists: count cards used as filter buttons */
+.hr-kpi { background: #fff; border-radius: 14px; transition: transform 0.15s, box-shadow 0.15s; }
+.hr-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(100, 64, 152, 0.14) !important; }
+.hr-kpi:focus-visible { outline: 2px solid #644098; outline-offset: 2px; }
+
+/* ── Always-visible actions on long pages ───────────────────────────────────────────────────────────────────── */
+/* breadcrumb (every page) */
+.hr-breadcrumb { font-size: 0.78rem; margin: -0.25rem 0 0.6rem; }
+.hr-breadcrumb .breadcrumb-item a { color: #644098; text-decoration: none; font-weight: 600; }
+.hr-breadcrumb .breadcrumb-item a:hover { text-decoration: underline; }
+.hr-breadcrumb .breadcrumb-item.active { color: #4b5368; font-weight: 600; }
+.hr-breadcrumb .breadcrumb-item + .breadcrumb-item::before { content: '›'; color: #a99bc4; }
+
+/* page title bar and the employee header stay under the top bar, with their buttons */
+.hr-page-head, .hr-emp-hero { position: sticky; top: var(--hr-top, 56px); z-index: 1020; }
+.hr-page-head { background: #eef1f7; margin: 0 -0.75rem 1rem; padding: 0.55rem 0.75rem; border-radius: 0 0 12px 12px; transition: box-shadow 0.2s; }
+.hr-page-head.is-stuck { box-shadow: 0 8px 18px rgba(31, 37, 51, 0.1); }
+.hr-emp-hero.is-stuck { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.hr-emp-hero.is-stuck .hr-avatar.lg { width: 44px; height: 44px; font-size: 1rem; }
+
+/* save bar at the foot of a long form: stays on screen while the form scrolls */
+.hr-sticky-actions {
+  position: sticky; bottom: 0; z-index: 1015; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;
+  margin: 1.25rem -1.1rem -1rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--emr-border);
+  background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(6px); border-radius: 0 0 14px 14px;
+  box-shadow: 0 -8px 18px rgba(31, 37, 51, 0.06);
+}
+.hr-sticky-actions .hint { margin-right: auto; font-size: 0.76rem; color: var(--emr-muted); }
+
+/* dialogs: the body scrolls, the title and buttons stay visible */
+.hr-modal { display: flex; flex-direction: column; max-height: 92vh; }
+.hr-modal-body { overflow-y: auto; }
+.hr-modal-head, .hr-modal-foot { flex-shrink: 0; }

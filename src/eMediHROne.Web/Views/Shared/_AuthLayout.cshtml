@@ -1,3 +1,19 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@{
+    // Sign-in background photos (as ecare360plus): wwwroot/Images/login-bg, login-bg-2, login-bg-3, cross-faded in a loop
+    // (credits in wwwroot/Images/CREDITS.md)
+    var loginSlides = new List<string>();
+    foreach (var name in new[] { "login-bg", "login-bg-2", "login-bg-3" })
+    {
+        foreach (var ext in new[] { ".jpg", ".jpeg", ".png", ".webp" })
+        {
+            var file = new System.IO.FileInfo(System.IO.Path.Combine(Env.WebRootPath, "Images", name + ext));
+            if (!file.Exists) continue;
+            loginSlides.Add($"/Images/{name}{ext}?v={file.LastWriteTimeUtc.Ticks}");
+            break;
+        }
+    }
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,8 +26,19 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="auth-body">
+    @if (loginSlides.Count > 0)
+    {
+        <div class="auth-slides" aria-hidden="true">
+            @for (var i = 0; i < loginSlides.Count; i++)
+            {
+                <div class="auth-slide tone-@(i + 1)@(i == 0 ? " on" : "")" style="background-image:url('@loginSlides[i]')"></div>
+            }
+        </div>
+    }
+    <partial name="_AuthHrDeco" />
     <main class="auth-main">
         @RenderBody()
     </main>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
 </body>
 </html>

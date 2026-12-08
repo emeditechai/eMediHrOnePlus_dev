@@ -32,6 +32,10 @@
     </header>
 
     <main class="emr-main container-fluid px-3 px-xl-4 py-3">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            @await Component.InvokeAsync("Breadcrumb")
+        }
         @RenderBody()
     </main>
 
@@ -44,6 +48,15 @@
     </footer>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    <script>
+        // sticky headers sit just below the top bar, whatever its height (it wraps on narrow screens)
+        (function () {
+            const bar = document.querySelector('.emr-topbar');
+            const set = () => document.documentElement.style.setProperty('--hr-top', (bar ? bar.offsetHeight : 0) + 'px');
+            set(); window.addEventListener('resize', set);
+            if (window.ResizeObserver && bar) new ResizeObserver(set).observe(bar);
+        })();
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

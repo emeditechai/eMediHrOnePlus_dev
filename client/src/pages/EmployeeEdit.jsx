@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { api, clean, go } from '../lib/api.js';
 import {
-  Card, Check, DocBadge, Empty, Field, Input, Modal, PageHeader, Select, Spinner, StatusBadge, Tabs, fmtDate, fmtDateTime,
-  initials, opts, today, useCan, useLoad, useToast
+  Card, Check, DocBadge, Empty, Field, Input, Modal, PageHeader, Select, Spinner, StatusBadge, StickyActions, Tabs, fmtDate, fmtDateTime,
+  initials, opts, today, useCan, useLoad, useStuck, useToast
 } from '../lib/ui.jsx';
 
 const GENDER = [{ value: 'M', label: 'Male' }, { value: 'F', label: 'Female' }, { value: 'O', label: 'Other' }];
@@ -40,6 +40,7 @@ export default function EmployeeEdit({ employeeId, tab: startTab, listUrl, icon 
   const [tab, setTab] = useState(startTab || 'personal');
   const [saving, setSaving] = useState(false);
   const [modal, setModal] = useState(null);
+  const heroRef = useStuck();
 
   useEffect(() => {
     if (data?.success) {
@@ -95,7 +96,7 @@ export default function EmployeeEdit({ employeeId, tab: startTab, listUrl, icon 
           <a className="btn btn-sm btn-outline-secondary" href={listUrl}><i className="bi bi-arrow-left me-1"></i>Employees</a>
         </PageHeader>
       ) : (
-        <div className="hr-emp-hero">
+        <div className="hr-emp-hero" ref={heroRef}>
           <span className="hr-avatar lg">{initials(`${emp.firstName} ${emp.lastName}`)}</span>
           <div>
             <h2>{[emp.title, emp.firstName, emp.middleName, emp.lastName].filter(Boolean).join(' ')}</h2>
@@ -233,12 +234,12 @@ export default function EmployeeEdit({ employeeId, tab: startTab, listUrl, icon 
         {tab === 'history' && <History events={data?.data?.events || []} />}
 
         {['personal', 'employment', 'statutory', 'clinical'].includes(tab) && editable && (
-          <div className="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+          <StickyActions hint={isNew ? 'The employee starts in onboarding.' : 'Changes on every tab are saved together.'}>
             <a className="btn btn-sm btn-outline-secondary" href={listUrl}>Cancel</a>
             <button className="btn btn-sm btn-emr px-4" disabled={saving} onClick={save}>
               {saving ? <span className="spinner-border spinner-border-sm me-1"></span> : <i className="bi bi-check2 me-1"></i>}{isNew ? 'Create employee' : 'Save changes'}
             </button>
-          </div>
+          </StickyActions>
         )}
       </Card>
 
@@ -287,10 +288,10 @@ function FamilyTab({ employeeId, family, setFamily, editable, onSaved }) {
       </div>
       {family.length === 0 && <Empty icon="bi-people" text="No family members recorded." />}
       {editable && (
-        <div className="d-flex justify-content-between mt-2">
-          <button className="btn btn-sm btn-outline-emr" onClick={() => setFamily((r) => [...r, { name: '', relation: '', isDependent: false }])}><i className="bi bi-plus me-1"></i>Add member</button>
+        <StickyActions>
+          <button className="btn btn-sm btn-outline-emr me-auto" onClick={() => setFamily((r) => [...r, { name: '', relation: '', isDependent: false }])}><i className="bi bi-plus me-1"></i>Add member</button>
           <button className="btn btn-sm btn-emr" disabled={saving} onClick={save}><i className="bi bi-check2 me-1"></i>Save family</button>
-        </div>
+        </StickyActions>
       )}
     </>
   );

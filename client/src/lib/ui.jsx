@@ -47,8 +47,9 @@ export function useToast() {
 
 // ── layout pieces ──────────────────────────────────────────────────────────────────────────────
 export function PageHeader({ icon, title, subtitle, children }) {
+  const ref = useStuck();
   return (
-    <div className="hr-page-head">
+    <div className="hr-page-head" ref={ref}>
       <div className="hr-page-title">
         <span className="hr-page-icon"><i className={`bi ${icon || 'bi-grid'}`}></i></span>
         <div>
@@ -59,6 +60,27 @@ export function PageHeader({ icon, title, subtitle, children }) {
       <div className="d-flex gap-2 flex-wrap">{children}</div>
     </div>
   );
+}
+
+/** Marks a sticky header "is-stuck" (shadow, compact) once the page has scrolled under it. */
+export function useStuck() {
+  // a callback ref: the header may first appear after a loading state, and the listener must attach then
+  const [el, ref] = useState(null);
+  useEffect(() => {
+    if (!el) return undefined;
+    const top = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hr-top')) || 0;
+    const check = () => el.classList.toggle('is-stuck', window.scrollY > 4 && el.getBoundingClientRect().top <= top() + 1);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [el]);
+  return ref;
+}
+
+/** Save / cancel bar at the foot of a long form; it stays on screen while the form scrolls. */
+export function StickyActions({ hint, children }) {
+  return <div className="hr-sticky-actions">{hint && <span className="hint">{hint}</span>}{children}</div>;
 }
 
 export function Card({ title, actions, children, accent, bodyClass = '' }) {

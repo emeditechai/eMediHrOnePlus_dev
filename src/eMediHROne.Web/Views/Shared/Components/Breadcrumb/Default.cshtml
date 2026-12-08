@@ -1,0 +1,14 @@
+@model List<eMediHROne.Web.ViewComponents.Crumb>
+<nav aria-label="breadcrumb" class="hr-breadcrumb">
+    <ol class="breadcrumb mb-0">
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            var c = Model[i];
+            var last = i == Model.Count - 1;
+            <li class="breadcrumb-item @(last ? "active" : "")" @(last ? "aria-current=page" : "")>
+                @if (c.Icon is not null) { <i class="bi @c.Icon me-1"></i> }
+                @if (!last && c.Url is not null) { <a href="@c.Url">@c.Title</a> } else { <span>@c.Title</span> }
+            </li>
+        }
+    </ol>
+</nav>

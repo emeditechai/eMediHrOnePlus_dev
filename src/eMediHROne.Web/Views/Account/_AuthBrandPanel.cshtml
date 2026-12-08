@@ -1,0 +1,50 @@
+@* Sign-in brand panel (hidden on phones), in the ecare360plus design: modules, the employee journey, a heartbeat line. *@
+<div class="col-lg-6 auth-left d-none d-lg-flex">
+    <div class="al-pattern" aria-hidden="true"></div>
+
+    <div class="al-body">
+        <h1 class="auth-left-title"><span class="brand-emedi">eMedi</span><span class="brand-hrone">HROne</span><span class="brand-plussign">+</span></h1>
+        <p class="auth-left-sub">People &middot; Time &middot; Payroll &middot; Compliance</p>
+        <p class="al-lead2">From the offer letter to the final settlement - one secure HR workspace for every hospital, lab and clinic.</p>
+
+        <div class="al-mods">
+            <div class="al-mod">
+                <span class="al-mod-ico" style="--c:#60a5fa"><i class="bi bi-person-vcard-fill"></i></span>
+                <strong>People</strong>
+                <small>Onboarding &middot; Credentials &middot; Lifecycle</small>
+            </div>
+            <div class="al-mod">
+                <span class="al-mod-ico" style="--c:#34d399"><i class="bi bi-calendar2-week-fill"></i></span>
+                <strong>Time</strong>
+                <small>Roster &middot; Attendance &middot; Leave</small>
+            </div>
+            <div class="al-mod">
+                <span class="al-mod-ico" style="--c:#fbbf24"><i class="bi bi-cash-coin"></i></span>
+                <strong>Payroll</strong>
+                <small>Salary &middot; Statutory &middot; Bank</small>
+            </div>
+        </div>
+
+        <div class="al-flow" aria-label="Employee journey">
+            <span><i class="bi bi-person-plus-fill"></i>Hire</span><i class="bi bi-chevron-right al-flow-sep"></i>
+            <span><i class="bi bi-patch-check-fill"></i>Verify</span><i class="bi bi-chevron-right al-flow-sep"></i>
+            <span><i class="bi bi-calendar-check"></i>Roster</span><i class="bi bi-chevron-right al-flow-sep"></i>
+            <span><i class="bi bi-fingerprint"></i>Attend</span><i class="bi bi-chevron-right al-flow-sep"></i>
+            <span><i class="bi bi-wallet2"></i>Pay</span>
+        </div>
+
+        @* heartbeat line *@
+        <svg class="al-ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+            <polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+                      points="0,34 120,34 140,34 150,22 160,46 172,6 186,54 198,34 260,34 290,34 300,26 310,40 320,34 400,34 420,34 430,22 440,46 452,6 466,54 478,34 600,34" />
+        </svg>
+
+        <div class="al-trust">
+            <span><i class="bi bi-diagram-3-fill"></i>Multi-branch</span>
+            <span><i class="bi bi-shield-check"></i>Role-based access</span>
+            <span><i class="bi bi-link-45deg"></i>Works with ecare360plus</span>
+        </div>
+    </div>
+
+    <div class="al-foot">&copy; @DateTime.Now.Year eMediHROne+ &middot; All rights reserved</div>
+</div>

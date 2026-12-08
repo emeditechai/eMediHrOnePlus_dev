@@ -1,0 +1,71 @@
+@* Sign-in background: glass panels of what the product does (sample figures, decorative only). One set per background
+   photo, shown with it: 0 = People, 1 = Time, 2 = Payroll (the same order as the module tiles on the sign-in card). *@
+<div class="hr-deco" aria-hidden="true">
+
+    @* ── 0. People: onboarding and appraisal ── *@
+    <div class="hd-set on" data-set="0">
+        <div class="hd-card pos-tl">
+            <div class="hd-head"><i class="bi bi-person-plus-fill"></i><span>Onboarding · Nurse</span><b class="hd-pill ok">3 / 4</b></div>
+            <div class="hd-row"><span>GNM diploma</span><b class="hd-pill ok">Verified</b></div>
+            <div class="hd-row"><span>Council registration</span><b class="hd-pill ok">Verified</b></div>
+            <div class="hd-row"><span>Aadhaar · PAN · UAN</span><b class="hd-pill ok">Verified</b></div>
+            <div class="hd-row"><span>BLS certificate</span><b class="hd-pill due">Pending</b></div>
+            <div class="hd-bar mt-2"><span>Joining checklist</span><i style="--w:75%"></i></div>
+        </div>
+        <div class="hd-card pos-br">
+            <div class="hd-head"><i class="bi bi-graph-up-arrow"></i><span>Appraisal 2026</span></div>
+            <div class="hd-stars">★★★★<span>★</span><b>4.4</b></div>
+            <div class="hd-bar"><span>Patient care</span><i style="--w:92%"></i></div>
+            <div class="hd-bar"><span>Clinical skills</span><i style="--w:86%"></i></div>
+            <div class="hd-bar"><span>Teamwork</span><i style="--w:78%"></i></div>
+        </div>
+        <div class="hd-toast pos-tc"><i class="bi bi-patch-check-fill"></i>Nursing council registration verified</div>
+    </div>
+
+    @* ── 1. Time: attendance and duty roster ── *@
+    <div class="hd-set" data-set="1">
+        <div class="hd-card pos-tr">
+            <div class="hd-head"><i class="bi bi-calendar2-week"></i><span>Duty roster · Ward 3</span></div>
+            <div class="hd-grid">
+                <span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                <span class="nm">Priya</span><b class="m">M</b><b class="m">M</b><b class="e">E</b><b class="e">E</b><b class="n">N</b><b class="o">·</b>
+                <span class="nm">Arjun</span><b class="e">E</b><b class="n">N</b><b class="n">N</b><b class="o">·</b><b class="m">M</b><b class="m">M</b>
+                <span class="nm">Fatima</span><b class="n">N</b><b class="o">·</b><b class="m">M</b><b class="m">M</b><b class="e">E</b><b class="e">E</b>
+                <span class="nm">Ravi</span><b class="o">·</b><b class="e">E</b><b class="e">E</b><b class="n">N</b><b class="n">N</b><b class="m">M</b>
+            </div>
+        </div>
+        <div class="hd-card pos-bl">
+            <div class="hd-head"><i class="bi bi-fingerprint"></i><span>Today's attendance</span></div>
+            <div class="hd-att">
+                <div class="hd-donut" style="--p:96"><span>96%</span></div>
+                <ul>
+                    <li><i style="--c:#34d399"></i>Present <b>412</b></li>
+                    <li><i style="--c:#fbbf24"></i>On leave <b>11</b></li>
+                    <li><i style="--c:#f87171"></i>Late <b>6</b></li>
+                </ul>
+            </div>
+            <div class="hd-punch"><i class="bi bi-box-arrow-in-right"></i>Sister Meena · ICU · IN 06:58</div>
+        </div>
+        <div class="hd-toast pos-bc"><i class="bi bi-check-circle-fill"></i>Leave approved · 3 days</div>
+    </div>
+
+    @* ── 2. Payroll: payslip and statutory compliance ── *@
+    <div class="hd-set" data-set="2">
+        <div class="hd-card pos-tl">
+            <div class="hd-head"><i class="bi bi-receipt-cutoff"></i><span>Payslip · Nov 2026</span><b class="hd-pill ok">Credited</b></div>
+            <div class="hd-row"><span>Basic + DA</span><b>₹ 32,400</b></div>
+            <div class="hd-row"><span>HRA</span><b>₹ 12,960</b></div>
+            <div class="hd-row"><span>Night shift allowance</span><b>₹ 4,500</b></div>
+            <div class="hd-row muted"><span>PF · ESI · PT</span><b>− ₹ 4,610</b></div>
+            <div class="hd-net"><span>Net pay</span><b>₹ 48,250</b></div>
+        </div>
+        <div class="hd-card pos-br">
+            <div class="hd-head"><i class="bi bi-shield-check"></i><span>Statutory compliance</span></div>
+            <div class="hd-row"><span>PF · ECR</span><b class="hd-pill ok">Filed</b></div>
+            <div class="hd-row"><span>ESIC challan</span><b class="hd-pill ok">Filed</b></div>
+            <div class="hd-row"><span>Professional tax</span><b class="hd-pill ok">Paid</b></div>
+            <div class="hd-row"><span>TDS · Form 24Q</span><b class="hd-pill due">Due 31 Jan</b></div>
+        </div>
+        <div class="hd-toast pos-tc"><i class="bi bi-bank2"></i>Salary credited · 412 employees</div>
+    </div>
+</div>
