@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+node_modules/
+client/dist/
+src/eMediHROne.Web/wwwroot/app/
+src/eMediHROne.Api/App_Data/
+**/DataProtectionKeys/
+~$*
+.DS_Store
+__pycache__/
+*.local.*
+appsettings.Local.json

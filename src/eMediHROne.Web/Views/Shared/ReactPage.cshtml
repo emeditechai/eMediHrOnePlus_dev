@@ -1,0 +1,19 @@
+@model eMediHROne.Web.Controllers.ReactPageModel
+@{
+    // .ToString() makes Razor attribute-encode the JSON (an IHtmlContent would be written raw and break the attribute)
+    var controls = Json.Serialize(ViewData["Controls"] ?? Array.Empty<string>()).ToString();
+    var props = Json.Serialize(Model.Props ?? new { }).ToString();
+    var user = Json.Serialize(new { name = User.Identity?.Name, branchId = User.FindFirst("branch_id")?.Value, branchName = User.FindFirst("branch_name")?.Value }).ToString();
+}
+<div id="hr-root"
+     data-page="@Model.Page"
+     data-title="@Model.Title"
+     data-icon="@Model.Icon"
+     data-controls="@controls"
+     data-props="@props"
+     data-user="@user">
+    <div class="hr-loading"><div class="spinner-border text-primary" role="status"></div><span>Loading…</span></div>
+</div>
+@section Scripts {
+    <script type="module" src="~/app/hr-app.js" asp-append-version="true"></script>
+}

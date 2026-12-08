@@ -1,0 +1,49 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+    <title>@ViewData["Title"] - eMediHROne+</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("HeadStyles", required: false)
+</head>
+<body>
+    <header class="emr-topbar shadow-sm">
+        <nav class="navbar navbar-expand-xl navbar-dark container-fluid px-2 px-xl-3 py-1">
+            <a class="navbar-brand fw-bold emr-brand" asp-controller="Dashboard" asp-action="Index">
+                <i class="bi bi-people-fill me-2"></i><span class="brand-emedi">eMedi</span><span class="brand-hrone">HROne</span><span class="brand-plussign">+</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @await Component.InvokeAsync("TopNav")
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main class="emr-main container-fluid px-3 px-xl-4 py-3">
+        @RenderBody()
+    </main>
+
+    <footer class="emr-footer">
+        <div class="emr-footer-inner">
+            <span class="emr-footer-brand">eMediHROne+</span>
+            <span class="emr-footer-divider">|</span>
+            <span class="emr-footer-copy">HR, attendance and payroll for healthcare &middot; works with ecare360plus</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

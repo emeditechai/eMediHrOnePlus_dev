@@ -1,0 +1,57 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = "_AuthLayout";
+}
+<div class="auth-card auth-login d-flex flex-column flex-lg-row bg-white">
+    <section class="auth-left d-none d-lg-flex">
+        <div class="auth-left-content">
+            <div class="auth-medical-cross"><i class="bi bi-people-fill"></i></div>
+            <h1 class="auth-left-title"><span class="brand-emedi">eMedi</span><span class="brand-hrone">HROne</span><span class="brand-plussign">+</span></h1>
+            <p class="auth-left-sub">HR, attendance and payroll for hospitals, labs and clinics</p>
+            <div class="auth-left-divider"></div>
+            <ul class="auth-feature-list">
+                <li><i class="bi bi-person-vcard"></i>Employee master from joining to exit</li>
+                <li><i class="bi bi-patch-check"></i>Role-wise credential verification</li>
+                <li><i class="bi bi-calendar2-week"></i>Duty roster for OPD, LAB and IPD</li>
+                <li><i class="bi bi-cash-stack"></i>Payroll with Indian statutory compliance</li>
+            </ul>
+            <span class="auth-modules-chip"><i class="bi bi-link-45deg me-1"></i>Same sign-in as ecare360plus</span>
+        </div>
+    </section>
+    <section class="auth-right">
+        <div class="auth-right-inner">
+            <h2 class="auth-right-title">Welcome back</h2>
+            <p class="auth-right-sub">Sign in with your e-mail and password.</p>
+
+            @if (TempData["LoginMessage"] is string msg)
+            {
+                <div class="alert alert-warning py-2 small">@msg</div>
+            }
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+            <form asp-action="Login" method="post" novalidate>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="auth-input-group mb-3">
+                    <span class="auth-input-icon"><i class="bi bi-envelope-fill"></i></span>
+                    <div class="flex-grow-1">
+                        <label asp-for="Email" class="auth-label">E-mail</label>
+                        <input asp-for="Email" class="form-control auth-input" autocomplete="username" autofocus placeholder="you@hospital.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="auth-input-group mb-4">
+                    <span class="auth-input-icon"><i class="bi bi-lock-fill"></i></span>
+                    <div class="flex-grow-1">
+                        <label asp-for="Password" class="auth-label">Password</label>
+                        <input asp-for="Password" class="form-control auth-input" autocomplete="current-password" placeholder="Password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <button type="button" class="auth-eye-btn align-self-center" onclick="var i=document.getElementById('Password');i.type=i.type==='password'?'text':'password';this.firstElementChild.className=i.type==='password'?'bi bi-eye':'bi bi-eye-slash'" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                </div>
+                <button type="submit" class="btn auth-signin-btn w-100"><i class="bi bi-box-arrow-in-right me-2"></i>Sign in</button>
+            </form>
+            <p class="auth-footer-note">Access is granted by your HR administrator. ecare360plus users sign in with the same e-mail and password.</p>
+        </div>
+    </section>
+</div>

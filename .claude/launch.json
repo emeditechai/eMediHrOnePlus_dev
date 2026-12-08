@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hr-api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/eMediHROne.Api", "--launch-profile", "http"],
+      "port": 5225
+    },
+    {
+      "name": "hr-web",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/eMediHROne.Web", "--launch-profile", "http"],
+      "port": 5224
+    }
+  ]
+}

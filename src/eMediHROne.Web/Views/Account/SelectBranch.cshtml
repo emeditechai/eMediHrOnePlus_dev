@@ -1,0 +1,26 @@
+@model BranchChoiceViewModel
+@{
+    ViewData["Title"] = "Choose branch";
+    Layout = "_AuthLayout";
+}
+<div class="auth-card auth-login bg-white p-4 p-md-5" style="max-width:640px">
+    <h2 class="auth-right-title">Hello @Model.FullName</h2>
+    <p class="auth-right-sub">Choose the branch you are working in today.</p>
+    <form asp-action="SelectBranch" method="post">
+        <input type="hidden" name="ticket" value="@Model.Ticket" />
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+        <div class="role-card-grid">
+            @foreach (var b in Model.Branches)
+            {
+                <button type="submit" name="branchId" value="@b.BranchId" class="role-card">
+                    <span class="role-card-icon-wrap"><i class="bi @(b.IsHOBranch ? "bi-building-fill" : "bi-geo-alt-fill")"></i></span>
+                    <span class="role-card-text">
+                        <span class="role-card-name">@b.BranchName</span>
+                        <span class="role-card-meta">@b.BranchCode @(b.IsHOBranch ? "· Head office" : "")</span>
+                    </span>
+                </button>
+            }
+        </div>
+    </form>
+    <form asp-action="Logout" method="post" class="mt-3"><button class="btn btn-link p-0 small">Sign in as someone else</button></form>
+</div>
